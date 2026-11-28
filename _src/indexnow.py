@@ -5,7 +5,7 @@ Usage:
   python3 _src/indexnow.py --changed BASE_SHA HEAD_SHA   # pages changed between two commits
   python3 _src/indexnow.py --all                         # every URL in sitemap.xml
 """
-import json, re, subprocess, sys, urllib.request
+import json, re, subprocess, sys, time, urllib.request, urllib.error
 
 HOST = 'www.legalmarketingfirm.net'
 SITE = 'https://' + HOST
@@ -34,10 +34,16 @@ def main():
     for i in range(0, len(urls), 10000):
         body = json.dumps({'host': HOST, 'key': KEY, 'keyLocation': f'{SITE}/{KEY}.txt', 'urlList': urls[i:i + 10000]}).encode()
         req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r: print('IndexNow', r.status, f'{len(urls[i:i+10000])} URLs')
-        except urllib.error.HTTPError as e:
-            print('IndexNow error', e.code, e.read().decode()[:300]); sys.exit(1)
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    print('IndexNow', r.status, f'{len(urls[i:i+10000])} URLs'); break
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode()[:300]
+                # First use: IndexNow verifies the key file asynchronously. Wait and retry.
+                if e.code == 403 and 'SiteVerificationNotCompleted' in msg and attempt < 5:
+                    print('Key verification pending; retrying in 60s…'); time.sleep(60); continue
+                print('IndexNow error', e.code, msg); sys.exit(1)
     for u in urls[:20]: print(' ', u)
 
 if __name__ == '__main__':
