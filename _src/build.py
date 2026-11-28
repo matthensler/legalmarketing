@@ -19,6 +19,7 @@ SITE = 'https://www.legalmarketingfirm.net'
 EMAIL = 'hello@legalmarketingfirm.net'
 GA = 'G-HBNSL2MQQ1'
 GTM = 'GTM-WNSDBWSM'
+INDEXNOW_KEY = '7e488071d8193e8d07e4f3c4f3430444'  # served at /<key>.txt for IndexNow (Bing, Yandex, etc.)
 TODAY = date.today().isoformat()
 VER = TODAY.replace('-', '')
 ORG_ID = SITE + '/#organization'
@@ -1035,9 +1036,10 @@ Sitemap: {SITE}/sitemap.xml
 ## Answers
 ''' + ''.join(f'- [{a["title"]}]({SITE}/insights/{a["slug"]}/): {a["answer"][:160]}…\n' for a in ARTICLES)
     open(os.path.join(ROOT, 'llms.txt'), 'w').write(llms)
+    open(os.path.join(ROOT, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
 
 def clean():
-    keep = {'.git', '_src', 'assets', 'CNAME', '.gitignore', 'og-image.jpg', 'README.md'}
+    keep = {'.git', '.github', '_src', 'assets', 'CNAME', '.gitignore', 'og-image.jpg', 'README.md'}
     for n in os.listdir(ROOT):
         if n in keep: continue
         p = os.path.join(ROOT, n)

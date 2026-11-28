@@ -1,0 +1,33 @@
+name: IndexNow
+
+# Runs after GitHub Pages finishes deploying, and tells Bing & other IndexNow
+# engines which pages changed. Run it manually with "all" to submit every page.
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "changed (last commit) or all (whole sitemap)"
+        default: all
+        required: true
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Wait for CDN
+        run: sleep 30
+      - name: Submit to IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scope }}" = "all" ]; then
+            python3 _src/indexnow.py --all
+          else
+            python3 _src/indexnow.py --changed HEAD~1 HEAD
+          fi
