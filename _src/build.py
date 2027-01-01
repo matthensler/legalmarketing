@@ -12,7 +12,7 @@ from data_services import SERVICES, SVC, GROUPS
 from data_practices import PRACTICES, PRC, COMBO, COMBO_SERVICES, COMBO_PRACTICES
 from data_cities import CITIES
 from data_states import STATES, INITIAL_HUBS
-from data_insights import ARTICLES, RESEARCH, REVIEWED, AUTHOR, AUTHOR_ROLE
+from data_insights import ARTICLES, RESEARCH, REVIEWED, AUTHOR
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://www.legalmarketingfirm.net'
@@ -122,12 +122,8 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": ORG_ID,
        "description": "A legal marketing firm for law firms: SEO, paid search, AI search optimization and integrated advertising tied to qualified intake and signed cases.",
        "areaServed": {"@type": "Country", "name": "United States"},
        "knowsAbout": ["Legal marketing", "Law firm SEO", "Google Ads for law firms", "Local Services Ads", "Generative engine optimization", "Answer engine optimization", "AI search optimization", "Law firm intake optimization"],
-       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "areaServed": "US", "availableLanguage": "English"},
-       "founder": {"@id": SITE + "/about/#matt-hensler"}}
+       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "areaServed": "US", "availableLanguage": "English"}}
 WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": WEB_ID, "url": SITE + '/', "name": "Legal Marketing Firm", "publisher": {"@id": ORG_ID}}
-PERSON = {"@context": "https://schema.org", "@type": "Person", "@id": SITE + "/about/#matt-hensler", "name": AUTHOR, "jobTitle": "Head of Strategy",
-          "worksFor": {"@id": ORG_ID}, "url": SITE + "/about/", "sameAs": ["https://www.linkedin.com/in/mjhensler"],
-          "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Full Sail University"}, {"@type": "CollegeOrUniversity", "name": "DePaul University"}]}
 
 def faq_schema(faqs):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -626,13 +622,15 @@ def build_case_study():
 </div></section>
 {calc('Plan Your Firm’s <em>Marketing Budget.</em>', 'See what your firm should consider investing, based on revenue and growth goals.', 'case_study', 'case_study')}'''
     schema = [{"@context": "https://schema.org", "@type": "Article", "headline": "Law Firm Marketing Case Study: +50% Client Intake Form Completions, +220% Search Visibility",
-               "author": {"@id": SITE + "/about/#matt-hensler"}, "publisher": {"@id": ORG_ID}, "dateModified": REVIEWED, "mainEntityOfPage": SITE + path}]
+               "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "dateModified": REVIEWED, "mainEntityOfPage": SITE + path}]
     page(path, 'Law Firm Marketing Case Study | Legal Marketing Firm', 'A full-channel law firm marketing case study: +50% intake form completions, +220% search visibility, +90% traffic. Channels, approach and methodology.',
          body, schema=schema, crumbs=cr, ptype='case_study', priority=0.7, og_type='article')
 
 # ================================================================== INSIGHTS
-def byline():
-    return f'<div class="byline"><span>By <a href="/about/"><strong>{AUTHOR}</strong></a>, {AUTHOR_ROLE}</span><span>Reviewed {date.fromisoformat(REVIEWED).strftime("%B %-d, %Y")}</span></div>'
+def byline(team=None):
+    if team:
+        return f'<div class="byline"><span>By the <a href="/about/"><strong>{AUTHOR}</strong></a></span><span>Published {date.fromisoformat(team).strftime("%B %-d, %Y")}</span></div>'
+    return f'<div class="byline"><span>By the <a href="/about/"><strong>{AUTHOR}</strong></a></span><span>Reviewed {date.fromisoformat(REVIEWED).strftime("%B %-d, %Y")}</span></div>'
 
 def build_insights_hub():
     cr = [('Home', '/'), ('Insights', '/insights/')]
@@ -650,11 +648,11 @@ def build_article(a):
         src = '<h2>Sources</h2><ul class="sources">' + ''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{e(t)}</a></li>' for t, u in a['sources']) + '</ul>'
     rel = ''.join(f'<li><a href="{h}">{e(link_title(h))}</a></li>' for h in a['links'])
     faqs = ''.join(f'<h3>{e(q)}</h3><p>{e(ans)}</p>' for q, ans in a['faqs'])
-    body = f'''<section class="wrap page-head">{crumbs_html(cr)}<span class="eyebrow">Insights · {e(a["tag"])}</span><h1 class="h1" style="max-width:900px">{e(a["title"])}</h1>{byline()}</section>
+    body = f'''<section class="wrap page-head">{crumbs_html(cr)}<span class="eyebrow">Insights · {e(a["tag"])}</span><h1 class="h1" style="max-width:900px">{e(a["title"])}</h1>{byline(a.get("team"))}</section>
 <section class="wrap sec-bottom"><div class="layout-2"><article class="prose-lg">
 <div class="answer"><span class="mono-k">Short answer</span>{e(a["answer"])}</div>
 {a["body"]}
-<h2>Frequently asked questions</h2>{faqs}
+{'<h2>Frequently asked questions</h2>'+faqs if faqs else ''}
 {src}
 <p class="note-box">This article is general marketing information, not legal advice. Attorney advertising rules vary by state.</p>
 </article>
@@ -663,8 +661,8 @@ def build_article(a):
 <div class="aside-box"><h3>Budget calculator</h3><p>How much should your firm invest?</p><a href="/tools/law-firm-marketing-budget-calculator/" class="textlink">Calculate your budget {ic("arrow-right",16)}</a></div></aside>
 </div></section>
 {calc('How Much Should Your Firm Spend on <em>Marketing?</em>', 'Get a personalized monthly and annual budget based on your revenue and growth goals.', 'article', 'article_'+a['slug'].replace('-','_')) if a['calc'] else ''}'''
-    schema = [{"@context": "https://schema.org", "@type": "Article", "headline": a['title'], "description": a['desc'], "author": {"@id": SITE + "/about/#matt-hensler", "@type": "Person", "name": AUTHOR},
-               "publisher": {"@id": ORG_ID}, "datePublished": REVIEWED, "dateModified": REVIEWED, "mainEntityOfPage": SITE + path}, faq_schema(a['faqs'])]
+    schema = [{"@context": "https://schema.org", "@type": "Article", "headline": a['title'], "description": a['desc'], "author": {"@id": ORG_ID},
+               "publisher": {"@id": ORG_ID}, "datePublished": a.get("team") or REVIEWED, "dateModified": a.get("team") or REVIEWED, "mainEntityOfPage": SITE + path}] + ([faq_schema(a['faqs'])] if a['faqs'] else [])
     page(path, f'{a["title"][0].upper()+a["title"][1:].rstrip("?")}{"?" if a["title"].endswith("?") else ""} | Legal Marketing Firm', a['desc'], body, schema=schema, crumbs=cr, ptype='article', priority=0.7, og_type='article')
 
 def build_research(r):
@@ -689,7 +687,7 @@ def build_research(r):
 <section class="wrap sec-bottom"><div class="layout-2"><article class="prose-lg">{main}{status}</article>
 <aside class="aside"><div class="aside-box"><h3>Budget calculator</h3><p>Get a personalized recommendation.</p><a href="/tools/law-firm-marketing-budget-calculator/" class="textlink">Calculate your budget {ic("arrow-right",16)}</a></div><div class="aside-box"><h3>Free marketing audit</h3><p>See where your firm stands today.</p><a href="/free-marketing-audit/" class="btn btn-accent btn-md">Request Audit</a></div></aside></div></section>
 {calc('Calculate Your Law Firm <em>Marketing Budget.</em>', 'Apply the framework to your firm in under a minute.', 'research', 'research_'+r['slug'].replace('-','_')) if r.get('guide') else ''}'''
-    schema = [{"@context": "https://schema.org", "@type": "Article", "headline": r['title'], "description": r['desc'], "author": {"@id": SITE + "/about/#matt-hensler", "@type": "Person", "name": AUTHOR},
+    schema = [{"@context": "https://schema.org", "@type": "Article", "headline": r['title'], "description": r['desc'], "author": {"@id": ORG_ID},
                "publisher": {"@id": ORG_ID}, "dateModified": REVIEWED, "mainEntityOfPage": SITE + path}]
     page(path, f'{r["title"]} | Legal Marketing Firm', r['desc'], body, schema=schema, crumbs=cr, ptype='research', priority=0.6, og_type='article')
 
@@ -758,7 +756,7 @@ def build_budget_tool():
 <h2>Annual budget examples by revenue</h2>
 <div class="table-wrap"><table><tr><th>Revenue</th><th>5%</th><th>10%</th><th>15%</th><th>25%</th></tr>{ex}</table></div>
 <h2>Frequently asked questions</h2>{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in CALC_FAQ)}
-<p class="byline" style="margin-top:12px">Methodology reviewed by <a href="/about/"><strong style="margin-left:4px">{AUTHOR}</strong></a>, {AUTHOR_ROLE} · Updated {date.fromisoformat(REVIEWED).strftime("%B %-d, %Y")}</p>
+<p class="byline" style="margin-top:12px">Methodology reviewed by the <a href="/about/"><strong style="margin-left:4px">{AUTHOR}</strong></a> · Updated {date.fromisoformat(REVIEWED).strftime("%B %-d, %Y")}</p>
 </div>
 <aside class="aside"><div class="aside-box"><h3>Related reading</h3><ul><li><a href="/insights/how-much-should-a-law-firm-spend-on-marketing/">How much should a law firm spend on marketing?</a></li><li><a href="/insights/how-much-does-law-firm-marketing-cost/">How much does law firm marketing cost?</a></li><li><a href="/insights/law-firm-marketing-budget-guide/">Law firm marketing budget guide</a></li><li><a href="/insights/how-to-market-a-personal-injury-law-firm/">Personal injury marketing</a></li></ul></div>
 <div class="aside-box"><h3>Need help allocating it?</h3><p>We’ll show you where each dollar should go.</p><a href="/free-marketing-audit/" class="btn btn-accent btn-md">Free Marketing Audit</a></div></aside>
@@ -857,15 +855,14 @@ def build_about():
 <div class="prose"><p>Prospects now find law firms in three places: traditional search, paid search and AI assistants. Our TriSearch Intelligence framework treats them as one system — so the content that ranks also gets cited, and the paid campaigns that capture demand also teach us what to build next.</p>
 <p>We’re outcome-focused: every engagement starts with a diagnostic, sets targets tied to intake and signed cases, and reports against them. We use AI to move faster; experienced strategists make every call.</p>
 <p>We’re a marketing agency, not a law firm. We don’t provide legal advice, and we work with your attorneys to keep marketing within your jurisdiction’s advertising rules.</p></div></div></section>
-<section class="wrap sec two-col" id="matt-hensler"><div class="stack-sm" style="align-content:start"><span class="eyebrow">Leadership</span><h2 class="h2">{AUTHOR}</h2><p class="mono-k">Head of Strategy</p></div>
-<div class="prose"><p>Matt leads strategy at Legal Marketing Firm and reviews our published insights and tools. He brings 15+ years across integrated marketing, agency leadership, digital media and the restaurant and hospitality industry, with a focus on building measurable growth systems.</p>
-<p>Matt holds an MA from Full Sail University, where he graduated as valedictorian, and a BA from DePaul University.</p>
-<p><a href="https://www.linkedin.com/in/mjhensler" rel="noopener" target="_blank">Connect on LinkedIn</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></section>
+<section class="wrap sec two-col" id="our-team"><div class="stack-sm" style="align-content:start"><span class="eyebrow">Our team</span><h2 class="h2">Who Does <em>the Work.</em></h2></div>
+<div class="prose"><p>Our strategy team plans each engagement, then reviews the articles, tools and audits we publish.</p>
+<p>Have a question about something you read here? Write to <a href="mailto:{EMAIL}">{EMAIL}</a> and we’ll reply.</p></div></section>
 <section class="band"><div class="wrap sec stack-lg"><h2 class="h2">How We <em>Work.</em></h2>{steps_html(STEPS4)}</div></section>
 <section class="wrap sec two-col" id="sister-agencies"><div class="stack-sm" style="align-content:start"><h2 class="h2">Sister <em>Agencies.</em></h2></div>
 <div class="prose"><p>We’re part of Playbook Group, which also runs a handful of other specialists. One of these may fit better if:</p><ul><li><a href="https://financialservicesmarketing.net/">Financial Services Marketing</a>: your firm works alongside advisors, lenders or insurers.</li><li><a href="https://theb2bmarketing.agency/">B2B Marketing</a>: your clients are mostly companies.</li><li><a href="https://aimarketingagency.net/">AI Marketing Agency</a>: your firm wants safe rules for using AI in marketing.</li><li><a href="https://hoptoit.events/">Hop To It Events</a>: you are hosting a client reception or team event.</li></ul></div></section>'''
     page('/about/', 'About Our Legal Marketing Agency | Legal Marketing Firm', 'Meet Legal Marketing Firm: our TriSearch approach to SEO, paid search and AI search for law firms, and the team behind it.',
-         body, schema=[PERSON], crumbs=cr, ptype='about', priority=0.6)
+         body, crumbs=cr, ptype='about', priority=0.6)
 
 def build_contact():
     cr = [('Home', '/'), ('Contact', '/contact/')]
@@ -994,7 +991,7 @@ Sitemap: {SITE}/sitemap.xml
     open(os.path.join(ROOT, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
 
 def clean():
-    keep = {'.git', '.github', '_src', 'assets', 'CNAME', '.gitignore', 'og-image.jpg', 'README.md'}
+    keep = {'.git', '.github', '_src', 'assets', 'CNAME', '.gitignore', 'og-image.jpg', 'README.md', 'google2911d6424597bac2.html'}
     for n in os.listdir(ROOT):
         if n in keep: continue
         p = os.path.join(ROOT, n)

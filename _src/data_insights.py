@@ -1,8 +1,7 @@
 # AEO editorial articles under /insights/. Body is trusted HTML authored here.
 # Each: concise answer first, deeper explanation, examples, named expert, reviewed date, sources, FAQs, internal links.
 REVIEWED = '2026-11-27'
-AUTHOR = 'Matt Hensler'
-AUTHOR_ROLE = 'Head of Strategy, Legal Marketing Firm'
+AUTHOR = 'Legal Marketing team'
 
 SRC_ABA71 = ('ABA Model Rule 7.1: Communication Concerning a Lawyer’s Services', 'https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_1_communication_concerning_a_lawyer_s_services/')
 SRC_HELPFUL = ('Google Search Central: Creating helpful, reliable, people-first content', 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content')
@@ -12,6 +11,23 @@ SRC_AIO = ('Google Search Central: AI features and your website', 'https://devel
 SRC_SD = ('Google Search Central: Introduction to structured data', 'https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data')
 
 ARTICLES = [
+ dict(slug='bidding-on-competitor-names', title='Should a law firm bid on competitors’ names?', tag='Paid media', team='2027-01-01',
+  desc='What state bars say about bidding on another law firm’s name in Google Ads, and whether it is worth it.',
+  answer='Check your state first, because ethics opinions disagree. Texas and South Carolina opinions have allowed it. North Carolina and Michigan opinions say it breaks their rules. Even where it is allowed, it is often a poor use of a law firm’s budget.',
+  body='''<h2>What it means</h2>
+<p>You pay for your ad to appear when someone searches for another firm by name. Your ad says your own name. The question is whether choosing their name as a keyword is honest.</p>
+<h2>Why the states disagree</h2>
+<p>Some opinions treat it as ordinary advertising, since the ad is labeled and names the right firm. Others say that buying a lawyer’s name to reach people looking for that lawyer is dishonest. Opinions are also revisited, so look for the current one, not a blog post. Including this one.</p>
+<h2>What to avoid everywhere</h2>
+<p>Do not put the other firm’s name in your ad, link or landing page. Do not write anything that suggests a connection. That is where a debatable tactic turns into a misleading one.</p>
+<h2>Is it worth the money?</h2>
+<p>Someone searching for a firm by name often has an appointment or a referral. They click, realize and leave. You pay for that click, and you may start a bidding war for your own name too.</p>
+<h2>Better places to spend it</h2>
+<p>Protect your own name. Then cover the searches where the person has not chosen anyone: the practice area, the city, the problem. Measure it on signed cases, not clicks.</p>
+<h2>If you still want to try</h2>
+<p>Get written sign-off from whoever handles ethics at your firm. Cap the budget, run it for a short time and compare the cost per signed case with your other campaigns.</p>''',
+  faqs=[], links=['/law-firm-google-ads/','/law-firm-ppc/','/insights/google-ads-vs-local-services-ads-for-lawyers/'], sources=[('North Carolina State Bar: 2010 Formal Ethics Opinion 14', 'https://www.ncbar.gov/for-lawyers/ethics/adopted-opinions/2010-formal-ethics-opinion-14/'), ('State Bar of Michigan: Ethics Opinion RI-385', 'https://www.michbar.org/opinions/ethics/numbered_opinions/RI-385'), ('South Carolina Bar: Ethics Advisory Opinion 20-01', 'https://www.scbar.org/for-lawyers/quicklinks/legal-resources/ethics-advisory-opinions/ethics-advisory-opinion-20-01/'), ('Texas Professional Ethics Committee: Opinion 661', 'https://legalethicstexas.com/resources/opinions/opinion-661/')], calc=False),
+
  dict(slug='how-much-does-law-firm-marketing-cost', title='How much does law firm marketing cost?', tag='Budget',
   desc='What law firm marketing really costs: the components of a budget, how agency fees and media differ, and how to set a number that fits your growth goals.',
   answer='Law firm marketing costs depend on your market, practice area and goals. A practical starting point is a percentage of revenue: our framework recommends 5% to maintain your position, 10% for moderate growth, 15% for accelerated growth and 25% to enter new markets. That total covers agency fees, media, staff, technology and production.',
