@@ -861,7 +861,9 @@ def build_about():
 <div class="prose"><p>Matt leads strategy at Legal Marketing Firm and reviews our published insights and tools. He brings 15+ years across integrated marketing, agency leadership, digital media and the restaurant and hospitality industry, with a focus on building measurable growth systems.</p>
 <p>Matt holds an MA from Full Sail University, where he graduated as valedictorian, and a BA from DePaul University.</p>
 <p><a href="https://www.linkedin.com/in/mjhensler" rel="noopener" target="_blank">Connect on LinkedIn</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></section>
-<section class="band"><div class="wrap sec stack-lg"><h2 class="h2">How We <em>Work.</em></h2>{steps_html(STEPS4)}</div></section>'''
+<section class="band"><div class="wrap sec stack-lg"><h2 class="h2">How We <em>Work.</em></h2>{steps_html(STEPS4)}</div></section>
+<section class="wrap sec two-col" id="sister-agencies"><div class="stack-sm" style="align-content:start"><h2 class="h2">Sister <em>Agencies.</em></h2></div>
+<div class="prose"><p>We’re part of Playbook Group, which also runs a handful of other specialists. One of these may fit better if:</p><ul><li><a href="https://financialservicesmarketing.net/">Financial Services Marketing</a>: your firm works alongside advisors, lenders or insurers.</li><li><a href="https://theb2bmarketing.agency/">B2B Marketing</a>: your clients are mostly companies.</li><li><a href="https://aimarketingagency.net/">AI Marketing Agency</a>: your firm wants safe rules for using AI in marketing.</li><li><a href="https://hoptoit.events/">Hop To It Events</a>: you are hosting a client reception or team event.</li></ul></div></section>'''
     page('/about/', 'About Our Legal Marketing Agency | Legal Marketing Firm', 'Meet Legal Marketing Firm: our TriSearch approach to SEO, paid search and AI search for law firms, and the team behind it.',
          body, schema=[PERSON], crumbs=cr, ptype='about', priority=0.6)
 
