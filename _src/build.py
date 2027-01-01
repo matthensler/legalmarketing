@@ -117,10 +117,12 @@ def crumbs_schema(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": t, "item": SITE + h} for i, (t, h) in enumerate(items)]}
 
+import countries as GC
+AREA = [{"@type": "Country", "name": GC.C[k]["n"].replace("the ", "")} for k in GC.O]
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": ORG_ID, "name": "Legal Marketing Firm",
        "alternateName": "LegalMarketingFirm.net", "url": SITE + '/', "logo": SITE + "/assets/logo-stacked.png", "email": EMAIL,
        "description": "A legal marketing firm for law firms: SEO, paid search, AI search optimization and integrated advertising tied to qualified intake and signed cases.",
-       "areaServed": {"@type": "Country", "name": "United States"},
+       "areaServed": AREA,
        "knowsAbout": ["Legal marketing", "Law firm SEO", "Google Ads for law firms", "Local Services Ads", "Generative engine optimization", "Answer engine optimization", "AI search optimization", "Law firm intake optimization"],
        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "areaServed": "US", "availableLanguage": "English"}}
 WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": WEB_ID, "url": SITE + '/', "name": "Legal Marketing Firm", "publisher": {"@id": ORG_ID}}
@@ -173,7 +175,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, ptype='page', market
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 <!-- End Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA}');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['GB','CH','IS','LI','NO','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE']}});gtag('consent','default',{{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('js',new Date());gtag('config','{GA}');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
@@ -391,7 +393,7 @@ def build_service(s):
 <div class="stack-sm"><h3 class="h2-md" style="font-size:22px">In your market</h3><div class="chips-links">{''.join(f'<a href="/markets/{STATES[a][1]}/">{e(STATES[a][0])}</a>' for a in INITIAL_HUBS)}<a href="/markets/">All markets</a></div></div>
 </section>'''
     schema = [{"@context": "https://schema.org", "@type": "Service", "name": s['name'], "serviceType": s['name'], "description": s['desc'],
-               "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "United States"}, "audience": {"@type": "BusinessAudience", "audienceType": "Law firms"}, "url": SITE + path},
+               "provider": {"@id": ORG_ID}, "areaServed": AREA, "audience": {"@type": "BusinessAudience", "audienceType": "Law firms"}, "url": SITE + path},
               faq_schema(s['faqs'])]
     page(path, f'{s["name"]} | Legal Marketing Firm', s['desc'], body, schema=schema, crumbs=cr, ptype='service', priority=0.8)
 
@@ -452,7 +454,7 @@ def build_combo(pslug, cs, cname, parent):
 {calc(f'Plan Your {e(p["name"])} <em>Marketing Budget.</em>', f'Before scaling {e(cname)}, set a total budget that matches your growth goal.', 'practice_service', f'combo_{pslug}_{cs}'.replace('-','_'), practice=p['name'])}
 <section class="wrap sec stack-sm"><span class="eyebrow">Related</span><div class="chips-links"><a href="/practice-areas/{pslug}/">{e(p["name"])} marketing</a><a href="/{parent}/">{e(s["name"])}</a>{''.join(f'<a href="{h}">{e(t)}</a>' for t, h in others)}</div></section>'''
     schema = [{"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": s['name'], "provider": {"@id": ORG_ID},
-               "audience": {"@type": "BusinessAudience", "audienceType": p['name'] + ' law firms'}, "areaServed": {"@type": "Country", "name": "United States"}, "url": SITE + path}]
+               "audience": {"@type": "BusinessAudience", "audienceType": p['name'] + ' law firms'}, "areaServed": AREA, "url": SITE + path}]
     page(path, f'{name} | Legal Marketing Firm', f'{name}: specialty-specific search behavior, campaign structure, conversion path and compliance considerations for {p["firms"]}.',
          body, schema=schema, crumbs=cr, ptype='practice_service', practice=p['name'], priority=0.7)
 
@@ -477,16 +479,37 @@ def build_markets_hub():
         cs = [c for c in CITIES if c['st'] == ab]
         blocks += f'<div class="state-block"><h3><a href="/markets/{sl}/">{e(nm)}</a> <span class="mono-k" style="margin-left:8px">{len(cs)} market{"s" if len(cs)!=1 else ""}</span></h3><div class="chips-links">{"".join(f"<a href=\"{market_city_url(c)}\">{e(c['name'])}</a>" for c in cs)}</div></div>'
     pri = ''.join(f'<a href="{market_city_url(c)}">{e(c["name"])}, {c["st"]}</a>' for c in CITIES if c['pri'] == 'priority')
-    body = head_block(cr, 'Markets · Legal Marketing Agency by City', 'Legal Marketing Agency <em>by City.</em>',
-        'National expertise. Local market focus. We help law firms across the United States win search, AI and paid visibility in their own communities, from major metros to the smaller cities where a focused firm can lead.') + \
+    body = head_block(cr, 'Markets · Legal Marketing Agency by City', 'Marketing Expertise Wherever <em>You Practice.</em>',
+        'We help law firms in local, national and international markets win search, AI and paid visibility, with marketing shaped around the communities they serve and the clients they want to reach.') + \
         f'''<section class="wrap sec-bottom stack-lg"><div class="stack-sm"><span class="eyebrow">Smaller-market priorities</span><h2 class="h2">Where Focused Firms Can <em>Lead.</em></h2><p class="body-lg" style="max-width:760px">In many smaller and mid-size markets, competition for search and AI visibility is lighter and costs are lower. These are the markets we’re prioritizing first.</p></div><div class="chips-links">{pri}</div></section>
 <section class="band"><div class="wrap sec two-col"><div class="stack-sm" style="align-content:start"><span class="eyebrow">How we prioritize markets</span><h2 class="h2">Opportunity <em>Scoring.</em></h2><p class="body-lg">We weigh six factors when deciding where to invest in local research and content.</p></div>
 <div class="prose-lg"><div class="table-wrap"><table><tr><th>Factor</th><th>Weight</th></tr><tr><td>SEO competition</td><td>30%</td></tr><tr><td>Prospective law firms</td><td>25%</td></tr><tr><td>Search demand</td><td>15%</td></tr><tr><td>Specialized agency competition</td><td>15%</td></tr><tr><td>Metro population</td><td>10%</td></tr><tr><td>Relationships / proof</td><td>5%</td></tr></table></div><p style="font-size:14px;color:var(--navy-300)">Local scoreboards are published only after we measure them.</p></div></div></section>
-<section class="wrap sec stack-sm"><span class="eyebrow">All markets by state</span><h2 class="h2">Find Your <em>Market.</em></h2>{blocks}</section>''' + \
+<section class="wrap sec stack-sm"><span class="eyebrow">Markets by country</span><h2 class="h2">Where We Can <em>Help.</em></h2><div class="chips-links">{''.join(f'<a href="/markets/{GC.C[k]["s"]}/">{GC.C[k]["n"].replace("the ","The ")}</a>' for k in GC.O[1:])}</div></section>
+<section class="wrap sec stack-sm"><span class="eyebrow">United States, by state</span><h2 class="h2">Find Your <em>Market.</em></h2>{blocks}</section>''' + \
         calc('Calculate Your Law Firm <em>Marketing Budget.</em>', 'Wherever you practice, start with a budget recommendation based on your revenue and growth goals.', 'markets_hub', 'markets_hub')
     page('/markets/', 'Legal Marketing Agency by City | Legal Marketing Firm',
-         f'Law firm marketing by city and state, across the United States — SEO, Google Ads, AI search optimization and more for firms in major metros and smaller cities.',
+         f'Law firm marketing by country, state and city — SEO, Google Ads, AI search optimization and more for firms in major metros and smaller cities.',
          body, crumbs=cr, ptype='markets_hub', priority=0.9)
+
+def build_country(k):
+    c = GC.C[k]; i = GC.O.index(k); n = c['n']; path = f'/markets/{c["s"]}/'; nm = n.replace('the ', '')
+    cr = [('Home', '/'), ('Markets', '/markets/'), (nm, path)]
+    cities = [x for x in GC.I if x['cc'] == k]
+    faqs = [(f'Do you work with law firms in {c["short"]}?', f'Yes. We help law firms across {c["short"]} with marketing built around their practice areas, their local competition and the clients they want.'),
+            ('How will we work together?', 'You’ll have direct access to a dedicated marketing team, with regular strategy meetings, direct communication and transparent reporting. We work as an extension of your firm.'),
+            ('Do you work in local currency and time zones?', f'Yes. We plan budgets in {c["cur"]} and agree meeting times that suit your working day ({c["time"]}).'),
+            (f'Do you work with firms outside {c["short"]}?', 'Yes. We support firms in several countries.')]
+    steps = [(f'{i2:02d}', a, b) for i2, (a, b) in enumerate([('For law firms', GC.N['legal'][i]), c['search'], c['rules']], 1)]
+    body = f'''<section class="wrap page-head">{crumbs_html(cr)}<span class="eyebrow">Markets · {e(nm)}</span><h1 class="h1">Law Firm Marketing Agency Serving <em>{e(n)}.</em></h1><p class="lede" style="max-width:720px">Helping law firms across {e(c["short"])} attract the right clients, build stronger names and grow through marketing made for legal services.</p>
+<div class="btns" style="margin-top:8px"><a href="/contact/" class="btn btn-accent btn-lg">Discuss Your Growth Goals {ARROW}</a></div></section>
+<section class="band"><div class="wrap sec stack-lg"><h2 class="h2">What Is Different About <em>{e(c["short"])}.</em></h2>{steps_html(steps)}</div></section>
+<section class="wrap sec stack-lg"><div class="stack-sm"><span class="eyebrow">Regional opportunities</span><h2 class="h2">Where Firms Can <em>Lead.</em></h2></div>{cards([(a, b, '/contact/', '') for a, b in c['reg']])}</section>
+<section class="band"><div class="wrap sec two-col"><div class="stack-sm" style="align-content:start"><span class="eyebrow">Major markets</span><h2 class="h2">Cities We Would <em>Study First.</em></h2></div><div class="prose">{''.join(f'<p><strong>{e(x["city"])}.</strong> We would look at areas such as {e(x["areas"][0][1][0])}, {e(x["areas"][1][1][0])} and {e(x["areas"][2][1][0])}, and at firms serving {e(x["ind"][0])} and {e(x["ind"][1])}.</p>' for x in cities)}</div></div></section>
+<section class="wrap sec stack-lg"><div class="stack-sm"><span class="eyebrow">Services</span><h2 class="h2">How We Help <em>Law Firms.</em></h2></div>{cards([svc_card(x) for x in ['law-firm-seo','law-firm-local-seo','law-firm-google-ads','law-firm-web-design','law-firm-ai-search-optimization','law-firm-intake-optimization']])}</section>
+{faq_section(faqs, f'{e(nm)} <em>Questions.</em>')}
+<section class="wrap sec-bottom"><p class="note-box">This page is general marketing information, not legal advice. Check your regulator’s current rules before you advertise.</p></section>'''
+    page(path, GC.loc(f'Law Firm Marketing Agency Serving {n}', k), f'Law firm marketing in {c["short"]}: local search habits, advertising rules, regional opportunities and the services that fit.',
+         GC.lochtml(body, k), schema=[faq_schema(faqs)], crumbs=cr, ptype='country', market=nm, priority=0.7)
 
 def build_state(ab):
     nm, sl, blurb = STATES[ab]
@@ -523,7 +546,7 @@ def build_city(c):
     nearby = [x for x in CITIES if x['st'] == c['st'] and x['slug'] != c['slug']]
     score = ''.join(f'<div><span class="mono-label">{e(t)}</span><span class="pend">Audit pending</span><span style="font-size:13px;color:var(--navy-300)">{e(d)}</span></div>' for t, d in SCORE_METRICS)
     faqs = [(f'Do you work with law firms in {city}?', f'Yes. We help law firms in {city} and across {nm} with marketing built around your practice areas, your local competition and the cases you want.'),
-            ('How will we work together?', 'You’ll have a dedicated marketing team, regular strategy meetings by phone or video, direct communication and transparent reporting. Think of us as an extension of your firm.'),
+            ('How will we work together?', 'You’ll have direct access to a dedicated marketing team, with regular strategy meetings, direct communication and transparent reporting. We work as an extension of your firm.'),
             (f'Do you understand the {city} market?', f'We study it before we plan anything: which {city} firms show up in search, maps and AI answers, what prospective clients ask, and where your practice areas have room to grow.'),
             (f'How much does law firm marketing cost in {city}?', f'It depends on your practice area, competition and goals. Our framework recommends 5% to 25% of annual revenue depending on your growth objective; use the calculator on this page for a personalized figure for your {city} firm.'),
             (f'What marketing works best for {city} law firms?', works),
@@ -1010,6 +1033,7 @@ if __name__ == '__main__':
     for pslug in COMBO_PRACTICES:
         for cs, cn, parent in COMBO_SERVICES: build_combo(pslug, cs, cn, parent)
     build_markets_hub()
+    for k in GC.O[1:]: build_country(k)
     for ab in STATES: build_state(ab)
     for c in CITIES: build_city(c)
     for sub, t, parent in ROCKFORD_SUBS: build_rockford_sub(sub, t, parent)
