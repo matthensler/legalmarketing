@@ -478,14 +478,14 @@ def build_markets_hub():
         blocks += f'<div class="state-block"><h3><a href="/markets/{sl}/">{e(nm)}</a> <span class="mono-k" style="margin-left:8px">{len(cs)} market{"s" if len(cs)!=1 else ""}</span></h3><div class="chips-links">{"".join(f"<a href=\"{market_city_url(c)}\">{e(c['name'])}</a>" for c in cs)}</div></div>'
     pri = ''.join(f'<a href="{market_city_url(c)}">{e(c["name"])}, {c["st"]}</a>' for c in CITIES if c['pri'] == 'priority')
     body = head_block(cr, 'Markets · Legal Marketing Agency by City', 'Legal Marketing Agency <em>by City.</em>',
-        'We help law firms across the country win search, AI and paid visibility in their markets — from major metros to the smaller cities where a focused firm can lead. We work remotely with firms in every market listed.') + \
+        'National expertise. Local market focus. We help law firms across the United States win search, AI and paid visibility in their own communities, from major metros to the smaller cities where a focused firm can lead.') + \
         f'''<section class="wrap sec-bottom stack-lg"><div class="stack-sm"><span class="eyebrow">Smaller-market priorities</span><h2 class="h2">Where Focused Firms Can <em>Lead.</em></h2><p class="body-lg" style="max-width:760px">In many smaller and mid-size markets, competition for search and AI visibility is lighter and costs are lower. These are the markets we’re prioritizing first.</p></div><div class="chips-links">{pri}</div></section>
 <section class="band"><div class="wrap sec two-col"><div class="stack-sm" style="align-content:start"><span class="eyebrow">How we prioritize markets</span><h2 class="h2">Opportunity <em>Scoring.</em></h2><p class="body-lg">We weigh six factors when deciding where to invest in local research and content.</p></div>
 <div class="prose-lg"><div class="table-wrap"><table><tr><th>Factor</th><th>Weight</th></tr><tr><td>SEO competition</td><td>30%</td></tr><tr><td>Prospective law firms</td><td>25%</td></tr><tr><td>Search demand</td><td>15%</td></tr><tr><td>Specialized agency competition</td><td>15%</td></tr><tr><td>Metro population</td><td>10%</td></tr><tr><td>Relationships / proof</td><td>5%</td></tr></table></div><p style="font-size:14px;color:var(--navy-300)">Local scoreboards are published only after we measure them.</p></div></div></section>
-<section class="wrap sec stack-sm"><span class="eyebrow">All markets by state</span><h2 class="h2">{len(CITIES)} Markets in {len(STATES)} <em>States.</em></h2>{blocks}</section>''' + \
+<section class="wrap sec stack-sm"><span class="eyebrow">All markets by state</span><h2 class="h2">Find Your <em>Market.</em></h2>{blocks}</section>''' + \
         calc('Calculate Your Law Firm <em>Marketing Budget.</em>', 'Wherever you practice, start with a budget recommendation based on your revenue and growth goals.', 'markets_hub', 'markets_hub')
     page('/markets/', 'Legal Marketing Agency by City | Legal Marketing Firm',
-         f'Law firm marketing in {len(CITIES)} U.S. markets across {len(STATES)} states — SEO, Google Ads, AI search optimization and more for firms in major metros and smaller cities.',
+         f'Law firm marketing by city and state, across the United States — SEO, Google Ads, AI search optimization and more for firms in major metros and smaller cities.',
          body, crumbs=cr, ptype='markets_hub', priority=0.9)
 
 def build_state(ab):
@@ -497,7 +497,7 @@ def build_state(ab):
     for t, label in (('major', 'Major metro markets'), ('mid', 'Mid-size markets'), ('small', 'Smaller markets')):
         g = [c for c in cs if c['tier'] == t]
         if g: groups += f'<div class="stack-sm"><h3 class="h2-md" style="font-size:22px">{label}</h3><div class="chips-links">{"".join(f"<a href=\"{market_city_url(c)}\">{e(c['name'])}</a>" for c in g)}</div></div>'
-    body = f'''<section class="wrap page-head">{crumbs_html(cr)}<span class="eyebrow">Markets · {e(nm)}</span><h1 class="h1">Law Firm Marketing in <em>{e(nm)}.</em></h1><p class="lede" style="max-width:720px">{e(blurb)}</p>
+    body = f'''<section class="wrap page-head">{crumbs_html(cr)}<span class="eyebrow">Markets · {e(nm)}</span><h1 class="h1">{e(nm)} Law Firm <em>Marketing Agency.</em></h1><p class="lede" style="max-width:720px">{e(blurb)}</p>
 <div class="btns" style="margin-top:8px"><a href="/free-marketing-audit/" class="btn btn-accent btn-lg">Get Your Free Marketing Audit {ARROW}</a></div></section>
 <section class="band"><div class="wrap sec stack-lg"><div class="stack-sm"><span class="eyebrow">Regional market directory</span><h2 class="h2">{e(nm)} <em>Markets.</em></h2></div>{groups}</div></section>
 <section class="wrap sec two-col"><div class="stack-sm" style="align-content:start"><span class="eyebrow">Statewide trends</span><h2 class="h2">What’s Changing for {e(nm)} <em>Firms.</em></h2></div>
@@ -522,8 +522,10 @@ def build_city(c):
     tier_label, overview, works = TIER_COPY[c['tier']]
     nearby = [x for x in CITIES if x['st'] == c['st'] and x['slug'] != c['slug']]
     score = ''.join(f'<div><span class="mono-label">{e(t)}</span><span class="pend">Audit pending</span><span style="font-size:13px;color:var(--navy-300)">{e(d)}</span></div>' for t, d in SCORE_METRICS)
-    faqs = [(f'How much does law firm marketing cost in {city}?', f'It depends on your practice area, competition and goals. Our framework recommends 5% to 25% of annual revenue depending on your growth objective; use the calculator on this page for a personalized figure for your {city} firm.'),
-            (f'How would you work with our firm in {city}?', f'We work remotely with law firms across {nm} and the rest of the country, with regular strategy calls and reporting. You get the same contacts throughout.'),
+    faqs = [(f'Do you work with law firms in {city}?', f'Yes. We help law firms in {city} and across {nm} with marketing built around your practice areas, your local competition and the cases you want.'),
+            ('How will we work together?', 'You’ll have a dedicated marketing team, regular strategy meetings by phone or video, direct communication and transparent reporting. Think of us as an extension of your firm.'),
+            (f'Do you understand the {city} market?', f'We study it before we plan anything: which {city} firms show up in search, maps and AI answers, what prospective clients ask, and where your practice areas have room to grow.'),
+            (f'How much does law firm marketing cost in {city}?', f'It depends on your practice area, competition and goals. Our framework recommends 5% to 25% of annual revenue depending on your growth objective; use the calculator on this page for a personalized figure for your {city} firm.'),
             (f'What marketing works best for {city} law firms?', works),
             (f'Can {city} law firms show up in ChatGPT and AI search?', 'Yes. Consistent firm information, steady reviews, clear answer content and credible mentions all improve the odds that AI assistants mention your firm. We track a set of local prompts to measure progress; no one can guarantee placement.')]
     subs = ''
@@ -533,9 +535,11 @@ def build_city(c):
         ch, ci = 'How Much Should Your Rockford Law Firm Spend on <em>Marketing?</em>', 'Whether your firm is maintaining its presence in the Rockford area or expanding into surrounding markets, use our calculator to estimate a marketing budget aligned with your growth goals.'
     else:
         ch, ci = f'Calculate Your {e(city)} Law Firm <em>Marketing Budget.</em>', f'Get a recommended monthly and annual marketing budget for your {e(city)} firm based on revenue and growth goals.'
-    body = f'''<section class="wrap page-head">{crumbs_html(cr)}<span class="eyebrow">Markets · {e(city)}, {c["st"]}</span><h1 class="h1">Law Firm Marketing in <em>{e(city)}, {e(nm)}.</em></h1>
-<p class="lede" style="max-width:720px">SEO, Google Ads, AI search optimization and integrated advertising for {e(city)} law firms — built to drive cases, not just clicks.</p>
+    body = f'''<section class="wrap page-head">{crumbs_html(cr)}<span class="eyebrow">Markets · {e(city)}, {c["st"]}</span><h1 class="h1">{e(city)} Law Firm <em>Marketing Agency.</em></h1>
+<p class="lede" style="max-width:720px">Helping {e(city)} law firms attract the right cases, build stronger names and grow, with SEO, Google Ads, AI search and integrated advertising.</p>
 <div class="btns" style="margin-top:8px"><a href="/free-marketing-audit/" class="btn btn-accent btn-lg">Get Your Free {e(city)} Marketing Audit {ARROW}</a><a href="/markets/{sl}/" class="btn btn-inverse btn-lg">{e(nm)} Markets</a></div></section>
+<section class="wrap sec two-col"><div class="stack-sm" style="align-content:start"><span class="eyebrow">Local market focus</span><h2 class="h2">Your Marketing Partner in the {e(city)} <em>Market.</em></h2></div>
+<div class="prose"><p>From personal injury and criminal defense to family law, estate planning and business practices, we build marketing programs around your firm, your clients and the {e(city)} market.</p><p>You’ll work directly with a dedicated marketing team that knows legal marketing and your goals.</p></div></section>
 <section class="band"><div class="wrap sec two-col"><div class="stack-sm" style="align-content:start"><span class="eyebrow">Local market overview</span><h2 class="h2">The {e(city)} Legal <em>Market.</em></h2></div>
 <div class="prose"><p>We treat {e(city)} as {tier_label}. {e(overview)}</p><p>{e(STATES[c["st"]][2])}</p>{f'<p>Nearby {e(nm)} markets: ' + ', '.join(f'<a href="{market_city_url(x)}">{e(x["name"])}</a>' for x in nearby[:8]) + '.</p>' if nearby else ''}</div></div></section>
 <section class="wrap sec stack-lg"><div class="row-between end"><div class="stack-sm"><span class="eyebrow">{e(city)} Local Legal Marketing Scoreboard</span><h2 class="h2">How {e(city)} Firms <em>Measure Up.</em></h2></div><a href="/free-marketing-audit/" class="textlink">Request your {e(city)} scoreboard {ic("arrow-right",16)}</a></div>
