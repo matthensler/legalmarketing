@@ -15,7 +15,7 @@ from data_states import STATES, INITIAL_HUBS
 from data_insights import ARTICLES, RESEARCH, REVIEWED, AUTHOR
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-SITE = 'https://www.legalmarketingfirm.net'
+SITE = 'https://legalmarketingfirm.net'
 EMAIL = 'hello@playbookgroup.net'
 GA = 'G-HBNSL2MQQ1'
 GTM = 'GTM-WNSDBWSM'

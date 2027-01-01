@@ -7,7 +7,7 @@ Usage:
 """
 import json, re, subprocess, sys, time, urllib.request, urllib.error
 
-HOST = 'www.legalmarketingfirm.net'
+HOST = 'legalmarketingfirm.net'
 SITE = 'https://' + HOST
 KEY = '7e488071d8193e8d07e4f3c4f3430444'
 
