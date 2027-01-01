@@ -1,8 +1,8 @@
 /* Legal Marketing Firm — shared site script. No dependencies. */
 (function () {
   'use strict';
-  var LEADS_URL = 'https://script.google.com/macros/s/AKfycbxIeH_e8a2QopGls5BImXP40cvBwWxYudqxurniejeyus8HAhafUnjbo3FwffopECil/exec';
-  var EMAIL = 'hello@legalmarketingfirm.net';
+  var LEADS_URL = 'https://script.google.com/macros/s/AKfycbyg6fK5w1dxRySd6tF9pJrIch8mVWZkHkaXgXSM0kJDdOKHDAQFh_qNG0D54RdqrvqWJA/exec';
+  var EMAIL = 'hello@playbookgroup.net';
   var GOALS = {
     maintain: { name: 'Maintain Business', pct: 5 },
     moderate: { name: 'Moderate Growth', pct: 10 },
@@ -44,10 +44,28 @@
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { a[k] = store('lmf_' + k) || ''; });
     return a;
   }
+  /* Every form goes to the shared Playbook lead sheet. This turns each form's fields into the names that script expects. */
+  function toLead(p) {
+    var place = [p.city, p.state].filter(Boolean).join(', '), more = [];
+    if (p.details) more.push(p.details);
+    if (/^Research updates/.test(p.form)) more.push('Wants an email when this research is published.');
+    if (p.first_landing_page) more.push('First page visited: ' + p.first_landing_page);
+    if (p.referrer) more.push('Came from: ' + p.referrer);
+    var d = {
+      agency: 'Legal Marketing', form_id: p.form, lead_id: p.submission_id || uid(), hp: p.hp || '',
+      name: p.name || [p.first_name, p.last_name].filter(Boolean).join(' '), email: p.email, phone: p.phone || '',
+      business: p.firm || p.firm_name || '', website: p.website || p.firm_website || '', segment: p.practice_area || p.practice || '',
+      service: p.form === 'Budget calculator' ? '' : p.form, market: place || p.page_market || '', budget: p.budget || '', message: more.join('\n'),
+      // Each form says next to its button that we use the details to follow up. Marketing emails stay a separate opt-in.
+      consent_contact: 'yes', consent_marketing: p.consent === 'yes' || p.consent_status === 'opted_in' ? 'yes' : 'no',
+      source_url: location.href.split('#')[0], submitted_at: new Date().toISOString(), utm: {}
+    };
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (p[k]) d.utm[k] = p[k]; });
+    if (p.results) { d.tool_id = p.tool_id; d.tool_result = p.tool_result; d.results = p.results; }
+    return d;
+  }
   function post(payload) {
-    var body = new URLSearchParams();
-    Object.keys(payload).forEach(function (k) { body.set(k, payload[k] === null || payload[k] === undefined ? '' : String(payload[k])); });
-    return fetch(LEADS_URL, { method: 'POST', body: body }).then(function (r) { return r.json(); }).then(function (j) {
+    return fetch(LEADS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(toLead(payload)) }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok) throw new Error((j && j.error) || 'not ok');
       return j;
     });
@@ -233,6 +251,8 @@
         first_name: g.first_name.value.trim(), last_name: g.last_name.value.trim(), firm_name: g.firm_name.value.trim(), email: g.email.value.trim(),
         phone: g.phone.value.trim(), website: g.site.value.trim(), practice_area: g.practice_area.value, city: g.city.value.trim(), state: g.state.value.trim(),
         annual_revenue: r.revenue, current_monthly_spend: cs ? r.current : '', growth_objective: r.goalName,
+        tool_result: fmt(r.monthly) + ' a month recommended (' + r.pct + '% of ' + fmt(r.revenue) + ', ' + r.goalName + ')' + (cs ? ', now spending ' + fmt(r.current) : ''),
+        results: { annual_revenue: r.revenue, growth_objective: r.goalName, recommended_monthly: Math.round(r.monthly), recommended_annual: Math.round(r.annual), current_monthly: cs ? r.current : null, monthly_gap: cs ? Math.round(r.gapMonthly) : null },
         consent_status: g.consent.checked ? 'opted_in' : 'not_opted_in', hp: g.hp.value
       };
       Object.keys(a).forEach(function (k) { payload[k] = a[k]; });
@@ -317,4 +337,12 @@
       out.hidden = false; track('tool_complete', { tool_id: tool });
     });
   });
+})();
+
+/* Homepage budget estimate: revenue x growth objective, shown straight away. The full tool has the comparison and report. */
+(function () {
+  var w = document.querySelector('[data-bqwrap]'); if (!w) return;
+  var q = function (k) { return w.querySelector('[data-bq="' + k + '"]'); }, usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  function go() { var r = parseFloat(q('rev').value), ok = r > 0 && r < 1e12, y = ok ? r * parseFloat(q('obj').value) / 100 : 0; q('mo').textContent = ok ? usd(y / 12) : '–'; q('yr').textContent = ok ? usd(y) : 'enter your revenue'; }
+  q('rev').addEventListener('input', go); q('obj').addEventListener('change', go); go();
 })();

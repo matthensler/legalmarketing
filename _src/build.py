@@ -16,7 +16,7 @@ from data_insights import ARTICLES, RESEARCH, REVIEWED, AUTHOR, AUTHOR_ROLE
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://www.legalmarketingfirm.net'
-EMAIL = 'hello@legalmarketingfirm.net'
+EMAIL = 'hello@playbookgroup.net'
 GA = 'G-HBNSL2MQQ1'
 GTM = 'GTM-WNSDBWSM'
 INDEXNOW_KEY = '7e488071d8193e8d07e4f3c4f3430444'  # served at /<key>.txt for IndexNow (Bing, Yandex, etc.)
@@ -76,7 +76,7 @@ def header(path):
     mlinks = f'<a href="/"{on("/") if path=="/" else ""}>Home</a>' + links
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="hdr-in">
-<a href="/" class="hdr-logo" aria-label="Legal Marketing Firm home"><img src="/assets/logo-wordmark.png" alt="Legal Marketing Firm" width="160" height="22"></a>
+<a href="/" class="hdr-logo" aria-label="Legal Marketing Firm home"><img src="/assets/logo.svg" alt="Legal Marketing" width="170" height="52"></a>
 <nav class="hdr-nav" aria-label="Primary">{links}</nav>
 <a href="/free-marketing-audit/" class="btn btn-accent btn-sm hdr-cta">Free Marketing Audit</a>
 <button class="hdr-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">{ic('menu')}</button>
@@ -89,7 +89,7 @@ def footer():
     prc = ''.join(f'<a href="/practice-areas/{p["slug"]}/">{e(p["name"])}</a>' for p in PRACTICES[:8])
     mk = ''.join(f'<a href="/markets/{STATES[a][1]}/">{e(STATES[a][0])}</a>' for a in INITIAL_HUBS[:8])
     return f'''<footer class="ftr"><div class="wrap ftr-in">
-<div class="ftr-top"><img src="/assets/logo-stacked.png" alt="Legal Marketing Firm" height="56" width="160">
+<div class="ftr-top"><img src="/assets/logo.svg" alt="Legal Marketing" height="56" width="184">
 <p style="max-width:420px;font-size:14px">A legal marketing firm for law firms: SEO, paid search, AI search and integrated advertising tied to one outcome — more signed clients. <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div class="ftr-cols">
 <div><h2>Services</h2>{svc}<a href="/services/">All services →</a></div>
@@ -98,7 +98,7 @@ def footer():
 <div><h2>Free Tools</h2><a href="/tools/law-firm-marketing-budget-calculator/">Marketing Budget Calculator</a><a href="/tools/marketing-roi-calculator/">ROI Calculator</a><a href="/tools/cost-per-lead-calculator/">Cost Per Lead Calculator</a><a href="/tools/intake-conversion-calculator/">Intake Conversion Calculator</a><a href="/tools/ai-visibility-audit/">AI Visibility Audit</a><a href="/tools/">All tools →</a></div>
 <div><h2>Company</h2><a href="/about/">About</a><a href="/results/">Results</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a><a href="/free-marketing-audit/">Free Marketing Audit</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></div>
 </div>
-<div class="ftr-bot"><span>© {date.today().year} LegalMarketingFirm.net. All rights reserved. We are a marketing agency, not a law firm, and do not provide legal advice.</span><span>Results shown are marketing metrics, not case outcomes.</span></div>
+<div class="ftr-bot"><span>© {date.today().year} LegalMarketingFirm.net. All rights reserved. We are a marketing agency, not a law firm, and do not provide legal advice. Part of <a href="https://playbookgroup.net/">Playbook Group</a>.</span><span>Results shown are marketing metrics, not case outcomes.</span></div>
 </div></footer>'''
 
 def cta_band(h=None, btn='Get Your Free Marketing Audit', href='/free-marketing-audit/'):
@@ -248,7 +248,7 @@ def calc(heading, intro, ptype, placement, market='', practice='', city='', stat
 <div class="cf"><label for="{cid}-st">State <span class="hint">(optional)</span></label><select id="{cid}-st" name="state" autocomplete="address-level1">{sopts}</select></div>
 </div>
 <label class="check"><input type="checkbox" name="consent"> Send me occasional legal marketing insights by email. (Optional — unsubscribe anytime.)</label>
-<p class="privacy-note">We use your contact details and the figures you entered to send your results, prepare your report and follow up about our services. We don’t sell your information. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+<p class="privacy-note">We use your contact details and the figures you entered to show your results, prepare your report and follow up about our services. We don’t sell your information. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
 <p class="status" role="alert" hidden></p>
 <button type="submit" class="btn btn-accent btn-lg">Unlock My Marketing Budget {ARROW}</button>
 </form></div>
@@ -264,7 +264,7 @@ def calc(heading, intro, ptype, placement, market='', practice='', city='', stat
 <div class="r-grid"><div><span class="mono-label">Current monthly</span><span class="v" data-r="cur-m"></span></div><div><span class="mono-label">Current annual</span><span class="v" data-r="cur-a"></span></div><div><span class="mono-label">Current % of revenue</span><span class="v" data-r="cur-pct"></span></div><div><span class="mono-label">Monthly investment gap</span><span class="v" data-r="gap-m"></span></div><div><span class="mono-label">Annual investment gap</span><span class="v" data-r="gap-a"></span></div></div>
 </div>
 <div class="r-actions"><a href="/contact/" class="btn btn-accent btn-lg" data-act="plan">Get Your Personalized Marketing Plan {ARROW}</a><button type="button" class="btn btn-inverse btn-lg" data-act="report">Download Your Marketing Budget Report</button></div>
-<p class="calc-fine">We’ve also emailed your results and a PDF report. Our framework provides general planning recommendations and does not guarantee growth outcomes.{'' if full else ' <a href="/tools/law-firm-marketing-budget-calculator/">See the full calculator and methodology</a>.'}</p>
+<p class="calc-fine">Use the button above to open your report and save it as a PDF. Our framework provides general planning recommendations and does not guarantee growth outcomes.{'' if full else ' <a href="/tools/law-firm-marketing-budget-calculator/">See the full calculator and methodology</a>.'}</p>
 </div>
 </section>'''
     return f'<section class="wrap sec">{block}</section>' if wrap else block
@@ -300,58 +300,11 @@ def market_city_url(c): return f'/markets/{c["state_slug"]}/{c["slug"]}/'
 
 # ================================================================== HOME
 def build_home():
-    board = ''.join(f'<div class="board-cell"><span class="mono-label">{e(s[0])}</span><span class="board-num" data-count="{s[2]}">{s[2]}</span></div>' for s in SCORE[1:])
-    channel_items = [
-        ('01', 'tv', 'Traditional & Streaming', 'Broadcast TV, CTV/streaming, radio and outdoor — brand authority campaigns built to dominate your local market and stay top-of-mind when clients need you most.', ['TV & CTV', 'Radio', 'Billboard/OOH'], '/law-firm-tv-advertising/'),
-        ('02', 'globe', 'Search Engine Optimization', 'Dominate local and national search for high-intent legal queries. Technical SEO, content authority and Google Business Profile management built to drive intake — not just rankings on paper.', ['Local SEO', 'Content Strategy', 'GBP Management'], '/law-firm-seo/'),
-        ('03', 'trending-up', 'Google Ads & Paid Search', 'High-intent PPC campaigns built for legal — not broad traffic. LSAs for pay-per-lead, Google Ads for keyword control. Both, done right.', ['Google Ads', 'Local Services Ads', 'Retargeting'], '/law-firm-ppc/'),
-        ('04', 'crosshair', 'AI Search Optimization (GEO)', 'Get recommended in ChatGPT, Perplexity, Gemini and Google AI Overviews when potential clients ask AI who to hire. The search strategy most firms haven’t touched yet.', ['ChatGPT Visibility', 'GEO', 'AEO', 'Entity Optimization'], '/law-firm-ai-search-optimization/'),
-        ('05', 'monitor', 'Social Media & Reputation', 'Organic content, paid social and review management that builds trust before a prospect ever calls.', ['Meta Ads', 'Organic Content', 'Review Strategy'], '/law-firm-social-media/'),
-        ('06', 'mail', 'Email, Text, Video & Intake', 'Nurture sequences, consent-based SMS, attorney video and intake optimization that keep prospects moving toward a signed retainer.', ['Email', 'SMS', 'Attorney Video', 'Intake'], '/law-firm-intake-optimization/'),
-    ]
-    body = f'''<section class="wrap hero-board">
-<div class="hero-copy"><span class="eyebrow">Live Scoreboard · Real Client</span>
-<h1 class="h-hero">A Legal Marketing Firm Built to Drive <em>Cases,</em> Not Just Clicks.</h1>
-<p class="lede hero-sub">Most legal marketing firms run campaigns. <strong>We build growth systems.</strong> SEO, Google Ads, AI search optimization and integrated advertising — every channel, every dollar tied to one outcome: more signed clients for your firm.</p>
-<div class="btns"><a href="/free-marketing-audit/" class="btn btn-accent btn-lg">Get Your Free Marketing Audit {ARROW}</a><a href="/results/" class="btn btn-inverse btn-lg">See Real Results</a></div></div>
-<div class="board" aria-label="Client results scoreboard"><div class="board-feat"><span class="mono-label dark">Client Intake Forms</span><span class="board-feat-num" data-count="+50%">+50%</span></div>{board}</div>
-</section>
-<div class="rule"></div>
-<section class="wrap sec stack-xl">
-<h2 class="h2-xl section-title" style="max-width:960px">The Firms That Show Up in AI Search <em>Today</em> Own Tomorrow’s Market.</h2>
-<div class="ai-duo">
-<div class="ai-duo-item"><span class="mega" data-count="3×">3×</span><h3>ChatGPT Weekly Users Tripled in About 14 Months</h3><p>From 300M to 900M weekly users (OpenAI, Feb 2026). More of your future clients now start their search by asking AI.</p></div>
-<div class="ai-duo-item"><span class="mega" data-count="5×">5×</span><h3>Higher Conversion Rate Than Traditional Search</h3><p>AI search traffic converts at 14.2% vs. Google’s 2.8% — about five times higher. People asking AI who to hire are ready to call.</p></div>
-</div>
-<div class="row-between"><p class="body-lg callout-urgency" style="max-width:680px">Most law firms haven’t done anything about AI search yet. That’s your window. The firms AI tools cite now build an advantage that compounds.</p>
-<a href="/law-firm-ai-search-optimization/" class="btn btn-inverse btn-md">See How AI Search Works {ARROW}</a></div>
-</section>
-<section class="band"><div class="wrap sec stack-lg">
-<div class="row-between end"><h2 class="h2 section-title" style="max-width:820px">We Don’t Run Campaigns. <em>We Build Growth Systems.</em></h2><a href="/services/" class="textlink">Here’s How We Do It {ic("arrow-right",16)}</a></div>
-<div class="grid-cells pillars">
-<div class="pillar"><span class="mono-k">Legal-First</span><h3>Built Around How Legal Clients Actually Think.</h3><p>We don’t pretend to be attorneys. But we know how people search for one, what earns their trust and what makes them call.</p></div>
-<div class="pillar"><span class="mono-k">Outcome-Based</span><h3>More Intake. Better Leads. Cases That Convert.</h3><p>We focus on driving qualified intake and work alongside your team to make sure the leads coming in are worth your time.</p></div>
-<div class="pillar"><span class="mono-k">Full-Funnel</span><h3>One Strategy. Every Channel.</h3><p>TV, CTV, radio, Google Ads, SEO, AI search, social, email, text — unified, not siloed.</p></div>
-<div class="pillar"><span class="mono-k">AI-Enhanced</span><h3>Speed and Judgment. Not One or the Other.</h3><p>AI accelerates our work. Experienced legal marketing professionals make every strategic call.</p></div>
-</div></div></section>
-{calc('Are You Investing Enough in <em>Marketing?</em>', 'Enter your revenue and growth goal to see a recommended monthly and annual marketing budget for your firm.', 'home', 'home_featured')}
-<section class="rule-top"><div class="wrap sec stack-lg">
-<div class="stack-sm"><span class="eyebrow">Legal Marketing Services · Channel Board</span><h2 class="h2" style="max-width:900px">Every Channel. One Legal <em>Marketing Firm.</em></h2></div>
-{channel_board(channel_items)}
-</div></section>
-<section class="band"><div class="wrap sec stack-lg">
-<div class="row-between end"><h2 class="h2" style="max-width:820px">Marketing Built for Your <em>Practice.</em></h2><a href="/practice-areas/" class="textlink">All practice areas {ic("arrow-right",16)}</a></div>
-<div class="chips-links">{''.join(f'<a href="/practice-areas/{p["slug"]}/">{e(p["name"])}</a>' for p in PRACTICES)}</div>
-</div></section>
-<section class="wrap sec stack-lg">
-<div class="row-between end"><h2 class="h2" style="max-width:820px">From Major Metros to the Markets <em>Others Overlook.</em></h2><a href="/markets/" class="textlink">All markets {ic("arrow-right",16)}</a></div>
-<p class="body-lg" style="max-width:760px">We help law firms win search, AI and paid visibility in 163 U.S. markets — with a focus on the smaller and mid-size cities where a focused firm can lead.</p>
-<div class="chips-links">{''.join(f'<a href="{market_city_url(c)}">{e(c["name"])}, {c["st"]}</a>' for c in CITIES if c["pri"]=="priority")}</div>
-</section>
-<section class="band"><div class="wrap sec stack-lg">
-<div class="row-between end"><h2 class="h2" style="max-width:820px">Straight Answers on Legal <em>Marketing.</em></h2><a href="/insights/" class="textlink">All insights {ic("arrow-right",16)}</a></div>
-{cards([(a['title'], a['answer'][:150].rsplit(' ',1)[0]+'…', f"/insights/{a['slug']}/", 'Read') for a in ARTICLES[:6]])}
-</div></section>'''
+    # The homepage body is home.html; practices, cities and articles are filled in from the data files.
+    pr = ''.join(f'<a href="/practice-areas/{p["slug"]}/" style="padding: 11px 0; border-top: 1px solid #C4B89F; font-weight: 600">{e(p["name"])}</a>' for p in PRACTICES)
+    ci = ' · '.join(f'<a href="{market_city_url(c)}">{e(c["name"])}, {c["st"]}</a>' for c in CITIES if c["pri"] == "priority")
+    ar = ''.join(f'<a href="/insights/{a["slug"]}/" style="padding: 20px 0; border-top: 2px solid #05253B; font-weight: 600; font-size: 21px; line-height: 1.3">{e(a["title"])}</a>' for a in ARTICLES[:6])
+    body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'home.html')).read().replace('@@PRACTICES@@', pr).replace('@@CITIES@@', ci).replace('@@ARTICLES@@', ar)
     page('/', 'Legal Marketing Firm | SEO, PPC & AI Search for Law Firms',
          'Grow your law firm with results-driven legal marketing, SEO, Google Ads, AI search optimization and integrated advertising. Request a free marketing audit.',
          body, ptype='home', priority=1.0)
@@ -933,7 +886,7 @@ def build_contact():
 <div class="grid-cells assure"><div>{ic("clock",20,"ic gold")}Reply within one business day</div><div>{ic("shield-check",20,"ic gold")}No contract, no obligation</div><div>{ic("mail",20,"ic gold")}<a href="mailto:{EMAIL}">{EMAIL}</a></div></div>
 </main>'''
     body = body.replace('<main class="contact"', '<div class="contact"').replace('</main>', '</div>')
-    page('/contact/', 'Contact Our Legal Marketing Agency | Legal Marketing Firm', 'Contact Legal Marketing Firm to build a marketing strategy for your law firm. Email hello@legalmarketingfirm.net or tell us about your firm.',
+    page('/contact/', 'Contact Our Legal Marketing Agency | Legal Marketing Firm', 'Contact Legal Marketing Firm to build a marketing strategy for your law firm. Email hello@playbookgroup.net or tell us about your firm.',
          body, schema=[{"@context": "https://schema.org", "@type": "ContactPage", "url": SITE + "/contact/", "about": {"@id": ORG_ID}}], crumbs=cr, ptype='contact', cta=False, priority=0.7)
 
 def build_audit():
@@ -966,11 +919,11 @@ def build_legal():
 <li><strong>Email preferences:</strong> whether you opt in to marketing emails. This is optional and unchecked by default.</li></ul>
 <h2>Information collected automatically</h2><ul><li><strong>Analytics:</strong> we use Google Analytics 4 to understand site usage (pages viewed, device, approximate location, referring site). We do not send your name, email, phone or financial figures to Google Analytics or advertising platforms.</li>
 <li><strong>Attribution:</strong> your browser stores the first page you visited, the referring site and any campaign (UTM) parameters in local storage so we can tell which marketing brought you here. This is sent with any form you submit.</li></ul>
-<h2>How we use it</h2><ul><li>To respond to your request, prepare audits and send calculator results and reports.</li><li>To follow up about our services.</li><li>To send marketing emails if you opted in (you can unsubscribe anytime).</li><li>To improve our website and marketing.</li></ul>
-<h2>Where it’s stored</h2><p>Form submissions are stored in a Google Sheet in our Google Workspace account and delivered to our team by email. Access is restricted to our team. We don’t sell your information.</p>
+<h2>How we use it</h2><ul><li>To respond to your request, prepare audits and show calculator results and reports.</li><li>To follow up about our services.</li><li>To send marketing emails if you opted in (you can unsubscribe anytime).</li><li>To improve our website and marketing.</li></ul>
+<h2>Where it’s stored</h2><p>Form submissions are stored in a Google Sheet in the Google Workspace account of Playbook Group, our parent company, and delivered to our team by email. Access is restricted to our team. We don’t sell your information.</p>
 <h2>Retention</h2><p>We keep submissions for as long as needed to respond, provide services and maintain business records, and delete them on request unless we’re required to keep them.</p>
 <h2>Your choices</h2><p>You can ask us to access, correct or delete your information by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>. Depending on where you live (for example, California), you may have additional rights under state privacy law; we’ll honor applicable requests.</p>
-<h2>Personalized reports</h2><p>Calculator reports are generated for you and emailed to the address you provide. They aren’t published on the web.</p>
+<h2>Personalized reports</h2><p>Calculator reports are created in your browser for you to view, print or save. They aren’t published on the web.</p>
 <h2>Changes</h2><p>We’ll update this page if our practices change.</p></div></section>'''
     page('/privacy-policy/', 'Privacy Policy | Legal Marketing Firm', 'How LegalMarketingFirm.net collects, uses and stores information submitted through this website.', body, crumbs=cr, ptype='legal', cta=False, priority=0.2)
     cr = [('Home', '/'), ('Terms', '/terms/')]

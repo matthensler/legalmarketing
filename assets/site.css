@@ -382,3 +382,10 @@ em{font-family:var(--font-serif);font-style:italic;font-weight:600;color:var(--g
 .ftr-cols a{display:block;font:400 14px/1.4 var(--font-body);color:var(--navy-100);text-decoration:none;padding:4px 0}
 .ftr-cols a:hover{color:var(--gold-400)}
 @media (max-width:600px){.btn{white-space:normal;text-align:center;height:auto;min-height:48px;padding-top:12px;padding-bottom:12px;line-height:1.25}.page-head>*{min-width:0}}
+
+/* refresh: new logo, plain navigation, new homepage */
+.hdr-logo img{height:46px;width:auto}.hdr-in{height:80px}
+.hdr-nav a{font:500 15px var(--font-body);letter-spacing:0;text-transform:none}
+.mnav a{font:500 16px var(--font-body);letter-spacing:0;text-transform:none}
+.hm{font-size:18px;line-height:1.5}.hm a{text-decoration:none}.hm section[style*="color: #05253B"] a:not([style*="color"]){color:#05253B}.hm a:hover{text-decoration:underline;text-underline-offset:4px}
+.hm h2,.hm h1{font-family:var(--font-display)}.hm img{max-width:100%}

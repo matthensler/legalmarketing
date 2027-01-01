@@ -24,10 +24,4 @@ The build deletes and regenerates every page folder in the repo root (it keeps `
 
 ## Leads (Google Sheet + Apps Script)
 
-Every form posts to the Apps Script web app set as `LEADS_URL` in `assets/site.js`. Script source: `_src/google-apps-script.gs`.
-
-- Contact page → sheet **Leads**
-- Budget calculator → sheet **Calculator** (server-side recalculation, de-duplication by submission ID, lead tier, internal alert + prospect email with PDF)
-- Audits, tools, research sign-ups → sheet **Requests**
-
-To update the script without changing its URL: paste the new code, save, run `testCalculator`, then **Deploy → Manage deployments → edit → Version: New version → Deploy**.
+Every form posts to the shared Playbook lead sheet, tab **Leads**, and emails hello@playbookgroup.net and matt@playbookgroup.net. The address is `LEADS_URL` in `assets/site.js`; `toLead()` there maps each form to the sheet columns. Script source: `_src/google-apps-script.gs`.
