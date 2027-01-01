@@ -17,7 +17,7 @@ from data_insights import ARTICLES, RESEARCH, REVIEWED, AUTHOR
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://legalmarketingfirm.net'
 EMAIL = 'hello@playbookgroup.net'
-GA = 'G-HBNSL2MQQ1'
+GA = 'G-L42F82XFBV'
 GTM = 'GTM-WNSDBWSM'
 INDEXNOW_KEY = '7e488071d8193e8d07e4f3c4f3430444'  # served at /<key>.txt for IndexNow (Bing, Yandex, etc.)
 TODAY = date.today().isoformat()
